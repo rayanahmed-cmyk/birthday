@@ -71,24 +71,17 @@ Text(
     background=True
 )
 
-# Lighting and camera: explicitly aim at the center of the cake.
-AmbientLight(color=color.rgba(190, 190, 190, 255))
+# Lighting
+AmbientLight(color=color.rgba(200, 200, 200, 255))
 DirectionalLight(rotation=(45, -45, 0), color=color.rgba(255, 255, 255, 255))
 
-editor_camera = EditorCamera(
-    rotation_speed=120,
-    pan_speed=8,
-    move_speed=8,
-)
-camera.position = (8, 7, -11)
+# Use the main camera directly and point it at the cake.
+# Keeping EditorCamera out of this first version makes the view predictable.
+camera.position = (8, 6, -11)
 camera.look_at(Vec3(0, 2.2, 0))
-camera.fov = 60
+camera.fov = 50
+camera.clip_plane_far = 1000
 
-# Controls hint
-Text(
-    "Mouse: rotate view  |  Scroll: zoom  |  WASD: move camera",
-    position=(-0.86, -0.46), scale=0.8,
-    color=color.rgb(40, 75, 110)
-)
+# Keep the birthday message visible in the top-left UI.
 
 app.run()
