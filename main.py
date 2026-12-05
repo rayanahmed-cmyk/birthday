@@ -71,14 +71,18 @@ Text(
     background=True
 )
 
-# Camera starts facing the cake; orbit with right mouse button.
-EditorCamera(
-    position=(8, 7, -11),
-    rotation=(25, -35, 0),
+# Lighting and camera: explicitly aim at the center of the cake.
+AmbientLight(color=color.rgba(190, 190, 190, 255))
+DirectionalLight(rotation=(45, -45, 0), color=color.rgba(255, 255, 255, 255))
+
+editor_camera = EditorCamera(
     rotation_speed=120,
     pan_speed=8,
     move_speed=8,
 )
+camera.position = (8, 7, -11)
+camera.look_at(Vec3(0, 2.2, 0))
+camera.fov = 60
 
 # Controls hint
 Text(
