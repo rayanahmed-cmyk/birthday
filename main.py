@@ -4,7 +4,6 @@ Run with: python -m pip install ursina
           python main.py
 """
 from ursina import *
-from ursina.prefabs.first_person_controller import FirstPersonController
 
 app = Ursina()
 window.title = "A Birthday Just for You"
